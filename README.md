@@ -1,7 +1,7 @@
 # Nimbus Skills
 
 Project-specific Agent Skills for the Nimbus constellation. General-purpose
-workflows stay in their upstream skill repositories; this repository contains
+workflows stay in their upstream skill repositories. This repository contains
 only Nimbus profiles and criteria.
 
 ## Install
@@ -10,27 +10,21 @@ Install the general review engine first, then the Nimbus profile:
 
 ```bash
 npx skills add agentstation/skills --skill autoreview -g \
-  -a codex -a claude-code -a goose -y
+  -a codex -a claude-code -a antigravity -y
 npx skills add nimbus/skills --skill nimbus-autoreview -g \
-  -a codex -a claude-code -a goose -y
+  -a codex -a claude-code -a antigravity -y
 ```
 
-Both are recorded in the global npx-skills lock. Claude Code and Goose see the
-same canonical `~/.agents/skills` installation as Codex.
+The skills CLI records both sources in its global lock. Codex, Claude Code,
+and Antigravity share the installation in `~/.agents/skills`.
 
 ## Included skill
 
 `nimbus-autoreview` delegates bundle creation, isolation, scanning, model
 routing, and structured validation to `agentstation/skills@autoreview`. It adds
-Nimbus architecture invariants and a Nimbus model profile:
-
-- GPT-6.1 Sol inherits the built-in `high` effort.
-- Anthropic reviewers remain capped at `high`.
-- For a high-risk change, add Opus 5.5 as the second reviewer with
-  `--profile cross-lab`.
-- Fable requires manual approval, granted with an explicit `--profile fable`.
-- Automatic cadence inherits the global setting, which defaults to the
-  substantive-code pre-PR gate.
+Nimbus architecture invariants. The general helper selects the reviewer and applies the
+configured cadence. Use `--dry-run` to inspect the selection. The default
+gate covers substantive code before a pull request.
 
 Validate with:
 
